@@ -1,0 +1,35 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect enox.live",
+        "description": "Enter an enox API key with read access to your enox.live readings. Create one in the enox account portal.",
+        "data": {"api_key": "API key"}
+      },
+      "reauth_confirm": {
+        "title": "Update enox API key",
+        "description": "The API key for {name} is no longer accepted. Enter a replacement key.",
+        "data": {"api_key": "API key"}
+      }
+    },
+    "error": {
+      "invalid_auth": "The key is invalid or does not have permission to read readings.",
+      "cannot_connect": "Could not connect to the enox API.",
+      "invalid_response": "The enox API returned an unexpected response.",
+      "no_readings": "No enox.live devices with readings were found for this key."
+    },
+    "abort": {
+      "already_configured": "This API key is already configured.",
+      "reauth_successful": "The API key was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling settings",
+        "description": "Choose how often Home Assistant requests the latest readings. The default is 30 seconds.",
+        "data": {"scan_interval": "Update interval (seconds)"}
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "enox.live verbinden",
+        "description": "Gib einen enox-API-Schlüssel mit Leserechten für deine enox.live-Messwerte ein. Du kannst ihn im enox-Kontoportal erstellen.",
+        "data": {"api_key": "API-Schlüssel"}
+      },
+      "reauth_confirm": {
+        "title": "enox-API-Schlüssel aktualisieren",
+        "description": "Der API-Schlüssel für {name} wird nicht mehr akzeptiert. Gib einen neuen Schlüssel ein.",
+        "data": {"api_key": "API-Schlüssel"}
+      }
+    },
+    "error": {
+      "invalid_auth": "Der Schlüssel ist ungültig oder hat keine Leseberechtigung für Messwerte.",
+      "cannot_connect": "Die enox-API ist nicht erreichbar.",
+      "invalid_response": "Die enox-API hat eine unerwartete Antwort geliefert.",
+      "no_readings": "Für diesen Schlüssel wurden keine enox.live-Geräte mit Messwerten gefunden."
+    },
+    "abort": {
+      "already_configured": "Dieser API-Schlüssel ist bereits eingerichtet.",
+      "reauth_successful": "Der API-Schlüssel wurde aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Abfrageeinstellungen",
+        "description": "Lege fest, wie oft Home Assistant die neuesten Messwerte abruft. Standard sind 30 Sekunden.",
+        "data": {"scan_interval": "Aktualisierungsintervall (Sekunden)"}
+      }
+    }
+  }
+}
