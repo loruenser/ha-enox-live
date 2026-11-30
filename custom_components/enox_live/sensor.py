@@ -101,11 +101,22 @@ async def async_setup_entry(
 ) -> None:
     """Create sensors for every enox.live device on the account."""
     coordinator: EnoxDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities(
-        EnoxLiveSensor(coordinator, device_id, description)
-        for device_id in coordinator.data
-        for description in SENSORS
-    )
+    known_device_ids: set[str] = set()
+
+    def add_new_device_sensors() -> None:
+        """Add sensors when the API starts returning a device's first reading."""
+        new_device_ids = set(coordinator.data) - known_device_ids
+        if not new_device_ids:
+            return
+        async_add_entities(
+            EnoxLiveSensor(coordinator, device_id, description)
+            for device_id in sorted(new_device_ids)
+            for description in SENSORS
+        )
+        known_device_ids.update(new_device_ids)
+
+    entry.async_on_unload(coordinator.async_add_listener(add_new_device_sensors))
+    add_new_device_sensors()
 
 
 class EnoxLiveSensor(CoordinatorEntity[EnoxDataUpdateCoordinator], SensorEntity):

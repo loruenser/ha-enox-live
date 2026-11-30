@@ -9,7 +9,7 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .api import (
     EnoxApiClient,
@@ -118,6 +118,4 @@ class EnoxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]
             if isinstance(item, dict)
             if (normalized := _normalize_device(item)) is not None
         }
-        if not devices:
-            raise UpdateFailed("No meter readings are available for this API key")
         return devices

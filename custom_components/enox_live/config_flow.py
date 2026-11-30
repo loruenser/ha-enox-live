@@ -15,7 +15,6 @@ from .api import (
     EnoxAuthenticationError,
     EnoxConnectionError,
     EnoxInvalidResponse,
-    EnoxNoReadings,
 )
 from .const import CONF_API_KEY, DOMAIN
 
@@ -32,28 +31,19 @@ class EnoxLiveConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             api_key = user_input[CONF_API_KEY].strip()
             client = EnoxApiClient(async_get_clientsession(self.hass), api_key)
             try:
-                response = await client.async_get_readings()
-                devices = response.get("devices", [])
-                if not any(
-                    isinstance(device, dict)
-                    and device.get("deviceId")
-                    and device.get("readings")
-                    for device in devices
-                ):
-                    errors["base"] = "no_readings"
-                else:
-                    # Do not expose the API key in the entry title or unique ID.
-                    await self.async_set_unique_id(hashlib.sha256(api_key.encode()).hexdigest())
-                    self._abort_if_unique_id_configured()
-                    return self.async_create_entry(
-                        title="enox.live", data={CONF_API_KEY: api_key}
-                    )
+                await client.async_get_readings()
+                # HTTP 204 is a successful empty result: allow setup without a
+                # meter so the integration can be dry-tested before purchase.
+                # Do not expose the API key in the entry title or unique ID.
+                await self.async_set_unique_id(hashlib.sha256(api_key.encode()).hexdigest())
+                self._abort_if_unique_id_configured()
+                return self.async_create_entry(
+                    title="enox.live", data={CONF_API_KEY: api_key}
+                )
             except EnoxAuthenticationError:
                 errors["base"] = "invalid_auth"
             except EnoxConnectionError:
                 errors["base"] = "cannot_connect"
-            except EnoxNoReadings:
-                errors["base"] = "no_readings"
             except EnoxInvalidResponse:
                 errors["base"] = "invalid_response"
             except EnoxApiError:

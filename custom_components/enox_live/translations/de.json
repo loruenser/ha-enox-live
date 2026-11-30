@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "enox.live verbinden",
-        "description": "Gib einen enox-API-Schlüssel mit Leserechten für deine enox.live-Messwerte ein. Du kannst ihn im enox-Kontoportal erstellen.",
+        "description": "Gib einen enox-API-Schlüssel mit Leserechten ein. Die Einrichtung funktioniert auch ohne Stick; Sensoren erscheinen, sobald die API Messwerte liefert.",
         "data": {"api_key": "API-Schlüssel"}
       },
       "reauth_confirm": {
