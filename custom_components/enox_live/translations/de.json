@@ -15,7 +15,7 @@
     "error": {
       "invalid_auth": "Der Schlüssel ist ungültig oder hat keine Leseberechtigung für Messwerte.",
       "cannot_connect": "Die enox-API ist nicht erreichbar.",
-      "invalid_response": "Die enox-API hat eine unerwartete Antwort geliefert.",
+      "invalid_response": "Die enox-API hat eine unerwartete Antwort geliefert. Details stehen im Home-Assistant-Protokoll unter enox_live.",
       "no_readings": "Für diesen Schlüssel wurden keine enox.live-Geräte mit Messwerten gefunden."
     },
     "abort": {

@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 import asyncio
+import json
+import logging
 from typing import Any
 
 from aiohttp import ClientError, ClientSession
 
 from .const import API_URL
+
+_LOGGER = logging.getLogger(__name__)
 
 
 class EnoxApiError(Exception):
@@ -49,7 +53,19 @@ class EnoxApiClient:
                         raise EnoxConnectionError(f"enox.live returned HTTP {response.status}")
                     if response.status >= 400:
                         raise EnoxApiError(f"enox.live returned HTTP {response.status}")
-                    payload = await response.json(content_type=None)
+                    content_type = response.headers.get("Content-Type", "unknown")
+                    body = await response.text()
+                    try:
+                        payload = json.loads(body)
+                    except (json.JSONDecodeError, TypeError) as err:
+                        _LOGGER.warning(
+                            "enox.live returned a non-JSON response (HTTP %s, Content-Type %s)",
+                            response.status,
+                            content_type,
+                        )
+                        raise EnoxInvalidResponse(
+                            f"Expected JSON, received Content-Type {content_type}"
+                        ) from err
         except EnoxApiError:
             raise
         except (ClientError, TimeoutError) as err:
@@ -58,5 +74,15 @@ class EnoxApiClient:
             raise EnoxInvalidResponse("enox.live returned invalid JSON") from err
 
         if not isinstance(payload, dict) or not isinstance(payload.get("devices"), list):
-            raise EnoxInvalidResponse("Response is missing the devices list")
+            root_type = type(payload).__name__
+            root_keys = sorted(str(key) for key in payload) if isinstance(payload, dict) else []
+            _LOGGER.warning(
+                "Unexpected enox.live response structure (root type %s, keys %s); "
+                "response contents omitted",
+                root_type,
+                root_keys,
+            )
+            raise EnoxInvalidResponse(
+                f"Expected a JSON object with a devices list; got {root_type}"
+            )
         return payload
