@@ -15,6 +15,7 @@ from .api import (
     EnoxAuthenticationError,
     EnoxConnectionError,
     EnoxInvalidResponse,
+    EnoxNoReadings,
 )
 from .const import CONF_API_KEY, DOMAIN
 
@@ -51,6 +52,8 @@ class EnoxLiveConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors["base"] = "invalid_auth"
             except EnoxConnectionError:
                 errors["base"] = "cannot_connect"
+            except EnoxNoReadings:
+                errors["base"] = "no_readings"
             except EnoxInvalidResponse:
                 errors["base"] = "invalid_response"
             except EnoxApiError:

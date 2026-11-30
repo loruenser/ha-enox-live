@@ -30,6 +30,10 @@ class EnoxInvalidResponse(EnoxApiError):
     """The API response did not contain usable readings."""
 
 
+class EnoxNoReadings(EnoxApiError):
+    """The API returned HTTP 204 with no readings in the response."""
+
+
 class EnoxApiClient:
     """Client for enox.live's cloud readings endpoint."""
 
@@ -47,6 +51,8 @@ class EnoxApiClient:
                 ) as response:
                     if response.status in (401, 403):
                         raise EnoxAuthenticationError("API key is invalid or lacks read access")
+                    if response.status == 204:
+                        raise EnoxNoReadings("enox.live returned HTTP 204 (no response body)")
                     if response.status == 429:
                         raise EnoxApiError("enox.live API rate limit reached")
                     if response.status >= 500:

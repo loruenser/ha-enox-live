@@ -16,7 +16,7 @@
       "invalid_auth": "The key is invalid or does not have permission to read readings.",
       "cannot_connect": "Could not connect to the enox API.",
       "invalid_response": "The enox API returned an unexpected response. See the Home Assistant log entry for enox_live for details.",
-      "no_readings": "No enox.live devices with readings were found for this key."
+      "no_readings": "The API returned no readings (HTTP 204). Check that your enox.live stick is online, readings appear in the enox app, and this API key has access to that device."
     },
     "abort": {
       "already_configured": "This API key is already configured.",
