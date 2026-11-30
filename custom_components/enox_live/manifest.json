@@ -3,10 +3,10 @@
   "name": "enox.live",
   "codeowners": [],
   "config_flow": true,
-  "documentation": "https://github.com/martin-codex/ha-enox-live",
+  "documentation": "https://github.com/loruenser/ha-enox-live",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/martin-codex/ha-enox-live/issues",
+  "issue_tracker": "https://github.com/loruenser/ha-enox-live/issues",
   "requirements": [],
   "version": "0.1.0"
 }

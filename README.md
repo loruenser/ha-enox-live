@@ -27,7 +27,7 @@ The API is a cloud service. The stick sends readings to enox and Home Assistant 
 
 1. In HACS, open **Integrations** and choose the menu in the upper-right corner.
 2. Select **Custom repositories**.
-3. Add this repository URL and choose **Integration** as the category.
+3. Add `https://github.com/loruenser/ha-enox-live` and choose **Integration** as the category.
 4. Find **enox.live**, install it, and restart Home Assistant.
 5. Go to **Settings → Devices & services → Add integration** and search for **enox.live**.
 6. Paste an API key with reading access.
