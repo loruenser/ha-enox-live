@@ -86,14 +86,11 @@ class EnoxLiveConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     @callback
     def async_get_options_flow(config_entry):
         """Return the options flow."""
-        return EnoxLiveOptionsFlow(config_entry)
+        return EnoxLiveOptionsFlow()
 
 
 class EnoxLiveOptionsFlow(config_entries.OptionsFlow):
     """Allow changing the polling interval."""
-
-    def __init__(self, config_entry):
-        self.config_entry = config_entry
 
     async def async_step_init(self, user_input: dict | None = None):
         """Configure refresh interval in seconds."""
