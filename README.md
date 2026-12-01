@@ -1,6 +1,6 @@
 # enox.live for Home Assistant
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-blue?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/integrations/marketplace)
 [![Latest release](https://img.shields.io/github/v/release/loruenser/ha-enox-live?display_name=tag)](https://github.com/loruenser/ha-enox-live/releases)
 [![Downloads](https://img.shields.io/github/downloads/loruenser/ha-enox-live/total)](https://github.com/loruenser/ha-enox-live/releases)
 [![License](https://img.shields.io/github/license/loruenser/ha-enox-live)](LICENSE)
@@ -35,14 +35,23 @@ The API is a cloud service. The stick sends readings to enox and Home Assistant 
 
 The API key is stored in Home Assistant's config entry and sent only to the fixed enox API endpoint over HTTPS with certificate validation. Redirects are rejected so the key is not forwarded to a different host. API responses are size-limited and their numeric values are checked before creating sensors. Keep Home Assistant configuration backups private, and never post API keys or raw account data in public issues.
 
-## Installation with HACS
+## Installation with Home Assistant 2026.11 or newer
+
+1. Open **Settings → Marketplace**.
+2. Select **Add from link** in the upper-right corner.
+3. Enter `https://github.com/loruenser/ha-enox-live`. Connect GitHub if Home Assistant asks, then select **Add**.
+4. Open the repository page, select **Install**, review the version, and confirm.
+5. Home Assistant opens the enox.live setup flow. If you close it, go to **Settings → Devices & services → Add integration** and select **enox.live**.
+6. Enter an API key with reading access.
+
+## Installation with HACS on Home Assistant 2026.10 or older
 
 1. In HACS, open **Integrations** and choose the menu in the upper-right corner.
 2. Select **Custom repositories**.
 3. Add `https://github.com/loruenser/ha-enox-live` and choose **Integration** as the category.
 4. Find **enox.live**, install it, and restart Home Assistant.
 5. Go to **Settings → Devices & services → Add integration** and search for **enox.live**.
-6. Paste an API key with reading access.
+6. Enter an API key with reading access.
 
 ## Create an API key
 
