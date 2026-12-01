@@ -19,6 +19,15 @@ from .api import (
 from .const import CONF_API_KEY, DOMAIN
 
 
+def _valid_api_key(api_key: str) -> bool:
+    """Reject empty, oversized, or control-character API keys before HTTP use."""
+    return (
+        0 < len(api_key) <= 512
+        and api_key.isascii()
+        and not any(ord(character) < 32 or ord(character) == 127 for character in api_key)
+    )
+
+
 class EnoxLiveConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Handle a config flow for enox.live."""
 
@@ -29,29 +38,36 @@ class EnoxLiveConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             api_key = user_input[CONF_API_KEY].strip()
-            client = EnoxApiClient(async_get_clientsession(self.hass), api_key)
-            try:
-                await client.async_get_readings()
-                # HTTP 204 is a successful empty result: allow setup without a
-                # meter so the integration can be dry-tested before purchase.
-                # Do not expose the API key in the entry title or unique ID.
-                await self.async_set_unique_id(hashlib.sha256(api_key.encode()).hexdigest())
-                self._abort_if_unique_id_configured()
-                return self.async_create_entry(
-                    title="enox.live", data={CONF_API_KEY: api_key}
-                )
-            except EnoxAuthenticationError:
+            if not _valid_api_key(api_key):
                 errors["base"] = "invalid_auth"
-            except EnoxConnectionError:
-                errors["base"] = "cannot_connect"
-            except EnoxInvalidResponse:
-                errors["base"] = "invalid_response"
-            except EnoxApiError:
-                errors["base"] = "cannot_connect"
+            else:
+                client = EnoxApiClient(async_get_clientsession(self.hass), api_key)
+                try:
+                    await client.async_get_readings()
+                    # HTTP 204 is a successful empty result: allow setup without a
+                    # meter so the integration can be dry-tested before purchase.
+                    # Do not expose the API key in the entry title or unique ID.
+                    await self.async_set_unique_id(
+                        hashlib.sha256(api_key.encode()).hexdigest()
+                    )
+                    self._abort_if_unique_id_configured()
+                    return self.async_create_entry(
+                        title="enox.live", data={CONF_API_KEY: api_key}
+                    )
+                except EnoxAuthenticationError:
+                    errors["base"] = "invalid_auth"
+                except EnoxConnectionError:
+                    errors["base"] = "cannot_connect"
+                except EnoxInvalidResponse:
+                    errors["base"] = "invalid_response"
+                except EnoxApiError:
+                    errors["base"] = "cannot_connect"
 
         return self.async_show_form(
             step_id="user",
-            data_schema=vol.Schema({vol.Required(CONF_API_KEY): str}),
+            data_schema=vol.Schema(
+                {vol.Required(CONF_API_KEY): vol.All(str, vol.Length(min=1, max=512))}
+            ),
             errors=errors,
         )
 
@@ -65,19 +81,26 @@ class EnoxLiveConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             api_key = user_input[CONF_API_KEY].strip()
-            try:
-                await EnoxApiClient(async_get_clientsession(self.hass), api_key).async_get_readings()
-                return self.async_update_reload_and_abort(
-                    entry,
-                    data_updates={CONF_API_KEY: api_key},
-                )
-            except EnoxAuthenticationError:
+            if not _valid_api_key(api_key):
                 errors["base"] = "invalid_auth"
-            except (EnoxConnectionError, EnoxApiError):
-                errors["base"] = "cannot_connect"
+            else:
+                try:
+                    await EnoxApiClient(
+                        async_get_clientsession(self.hass), api_key
+                    ).async_get_readings()
+                    return self.async_update_reload_and_abort(
+                        entry,
+                        data_updates={CONF_API_KEY: api_key},
+                    )
+                except EnoxAuthenticationError:
+                    errors["base"] = "invalid_auth"
+                except (EnoxConnectionError, EnoxApiError):
+                    errors["base"] = "cannot_connect"
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=vol.Schema({vol.Required(CONF_API_KEY): str}),
+            data_schema=vol.Schema(
+                {vol.Required(CONF_API_KEY): vol.All(str, vol.Length(min=1, max=512))}
+            ),
             errors=errors,
             description_placeholders={"name": entry.title},
         )

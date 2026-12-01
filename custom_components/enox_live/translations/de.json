@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "enox.live verbinden",
-        "description": "Gib einen enox-API-Schlüssel mit Leserechten ein. Die Einrichtung funktioniert auch ohne Stick; Sensoren erscheinen, sobald die API Messwerte liefert.",
+        "description": "Gib einen enox-API-Schlüssel mit Leserechten ein. Die Einrichtung funktioniert auch ohne Stick; Sensoren erscheinen, sobald die API Messwerte liefert. Bei HTTP 204 ist der Zugriff dieses Schlüssels auf ein Gerät noch nicht bestätigt.",
         "data": {"api_key": "API-Schlüssel"}
       },
       "reauth_confirm": {

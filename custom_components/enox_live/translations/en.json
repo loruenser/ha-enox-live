@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connect enox.live",
-        "description": "Enter an enox API key with read access. Setup works without a stick; sensors appear once the API returns readings.",
+        "description": "Enter an enox API key with read access. Setup works without a stick; sensors appear once the API returns readings. If the API returns HTTP 204, setup succeeds but the key's access to a device cannot be confirmed yet.",
         "data": {"api_key": "API key"}
       },
       "reauth_confirm": {

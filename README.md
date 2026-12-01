@@ -1,5 +1,13 @@
 # enox.live for Home Assistant
 
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/)
+[![Latest release](https://img.shields.io/github/v/release/loruenser/ha-enox-live?display_name=tag)](https://github.com/loruenser/ha-enox-live/releases)
+[![Downloads](https://img.shields.io/github/downloads/loruenser/ha-enox-live/total)](https://github.com/loruenser/ha-enox-live/releases)
+[![License](https://img.shields.io/github/license/loruenser/ha-enox-live)](LICENSE)
+[![Translations](https://img.shields.io/badge/translations-DE%20%7C%20EN-yellow)](custom_components/enox_live/translations/)
+
+[![Buy Me a Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/loruenser)
+
 Home Assistant custom integration for the [enox.live Readings API](https://enox-devportal-prod-avg7bgbth7gkfphg.a03.azurefd.net/de/articles/overview.html). It brings readings from enox.live smart meter sticks into Home Assistant, including sensors that can be used by the Energy dashboard.
 
 > This is an independent community integration. It is not affiliated with or endorsed by Salzburg AG or enox.energy.
@@ -17,11 +25,15 @@ Home Assistant custom integration for the [enox.live Readings API](https://enox-
 ## Requirements
 
 - Home Assistant 2024.6.0 or newer.
-- An enox.live stick set up and visible in the enox app.
+- An enox.live stick set up and visible in the enox app to receive sensors. You can complete the initial Home Assistant setup without a stick, but no meter entities appear until readings are available.
 - An enox API key with permission to read meter readings.
 - Internet access from Home Assistant to `enox-energy-api.shared.salzburg-ag.tech`.
 
 The API is a cloud service. The stick sends readings to enox and Home Assistant polls the API; this integration does not connect directly to the meter over the local network.
+
+## Security
+
+The API key is stored in Home Assistant's config entry and sent only to the fixed enox API endpoint over HTTPS with certificate validation. Redirects are rejected so the key is not forwarded to a different host. API responses are size-limited and their numeric values are checked before creating sensors. Keep Home Assistant configuration backups private, and never post API keys or raw account data in public issues.
 
 ## Installation with HACS
 
