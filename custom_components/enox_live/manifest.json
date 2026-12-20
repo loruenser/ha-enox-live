@@ -1,12 +1,14 @@
 {
   "domain": "enox_live",
   "name": "enox.live",
-  "codeowners": [],
+  "codeowners": ["@loruenser"],
   "config_flow": true,
   "documentation": "https://github.com/loruenser/ha-enox-live",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/loruenser/ha-enox-live/issues",
   "requirements": [],
-  "version": "0.1.5"
+  "version": "0.1.5",
+  "categories": ["energy.meters_monitoring"],
+  "connectivity": ["cloud"]
 }
