@@ -2,7 +2,6 @@
 
 [![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-blue?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/integrations/marketplace)
 [![Latest release](https://img.shields.io/github/v/release/loruenser/ha-enox-live?display_name=tag)](https://github.com/loruenser/ha-enox-live/releases)
-[![Downloads](https://img.shields.io/github/downloads/loruenser/ha-enox-live/total)](https://github.com/loruenser/ha-enox-live/releases)
 [![License](https://img.shields.io/github/license/loruenser/ha-enox-live)](LICENSE)
 [![Translations](https://img.shields.io/badge/translations-DE%20%7C%20EN-yellow)](custom_components/enox_live/translations/)
 
